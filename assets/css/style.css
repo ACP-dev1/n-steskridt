@@ -190,7 +190,8 @@ section[id], li[id] { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
 .box--offer { gap: 1.25rem; background: var(--warm); border-top: 3px solid var(--accent); }
 .box--offer h2, .box--offer h3 { font-size: var(--t-h3); line-height: 1.25; letter-spacing: -.012em; }
 /* Forsiden: tilbuddet som en smal stribe under de tre kort */
-.box--wide { width: calc((100% - 2 * var(--gap)) / 3); margin-top: 3rem; }
+.box--wide { width: calc((100% - 2 * var(--gap)) / 3); margin: 3rem auto 0; gap: .75rem; padding: 1.5rem 1.75rem; }
+.box--wide h3 { font-size: 1.25rem; }
 @media (max-width: 56rem) { .box--wide { width: 100%; } }
 .dots { list-style: none; display: flex; flex-direction: column; gap: .6rem; font-size: var(--t-small); }
 .step__body .dots { font-size: var(--t-body); }
@@ -285,8 +286,14 @@ section[id], li[id] { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
 @media (max-width: 48rem) { .people { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Principper (rækker) ---------- */
-.principles { list-style: none; border-top: 1px solid #E9B99E; }
-.principles li { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; padding-block: 1.5rem; border-bottom: 1px solid #F1CFBA; }
+/* Sådan arbejder vi: fem principper + afsluttende sætning i et gitter over hele bredden */
+.split-head > .principles-grid { max-width: none; width: 100%; }
+.principles-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem var(--gap); }
+.principles-grid > .principles { display: contents; list-style: none; }
+.principles li, .principles-grid > p { display: flex; flex-direction: column; gap: .5rem; padding-top: 1.25rem; border-top: 1px solid #E9B99E; }
+.principles-grid > p { color: var(--ink); font-weight: 500; }
+@media (max-width: 56rem) { .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 34rem) { .principles-grid { grid-template-columns: minmax(0, 1fr); } }
 .principles h3 { font-size: var(--t-h3); line-height: 1.25; }
 .principles p { color: var(--muted); }
 @media (max-width: 48rem) { .principles li { grid-template-columns: minmax(0, 1fr); } }
