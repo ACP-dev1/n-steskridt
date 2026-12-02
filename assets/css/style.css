@@ -166,10 +166,11 @@ section[id], li[id] { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
 /* ---------- Sektionshoveder og layouts ---------- */
 .intro { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; max-width: 46rem; margin-bottom: clamp(2rem, 3.5vw, 3rem); }
 .intro .stack { gap: 1.25rem; }
-.split-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 1.5rem; align-items: start; }
+.split-head { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(1.5rem, 2.5vw, 2rem); }
+.split-head > * { max-width: 46rem; }
 .body-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 2.5rem; align-items: start; }
 .media-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 2rem; align-items: center; }
-.media-text img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.media-text img { order: 2; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 @media (max-width: 56rem) { .intro, .split-head, .body-aside, .media-text, .band__inner { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Kort til de tre målgrupper ---------- */
@@ -189,7 +190,8 @@ section[id], li[id] { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
 .box--offer { gap: 1.25rem; background: var(--warm); border-top: 3px solid var(--accent); }
 .box--offer h2, .box--offer h3 { font-size: var(--t-h3); line-height: 1.25; letter-spacing: -.012em; }
 /* Forsiden: tilbuddet som en smal stribe under de tre kort */
-.box--wide { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .75rem var(--gap); margin-top: 3rem; }
+.box--wide { width: calc((100% - 2 * var(--gap)) / 3); margin-top: 3rem; }
+@media (max-width: 56rem) { .box--wide { width: 100%; } }
 .dots { list-style: none; display: flex; flex-direction: column; gap: .6rem; font-size: var(--t-small); }
 .step__body .dots { font-size: var(--t-body); }
 .dots li { position: relative; padding-left: 1.25rem; }
