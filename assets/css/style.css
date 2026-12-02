@@ -320,3 +320,9 @@ section[id], li[id] { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
 
 @media (max-width: 40rem) { :root { --header-h: 4.5rem; } }
+
+/* Lange tekster i lige margen (Om os). Orddeling forhindrer store huller;
+   på smalle skærme er venstrestillet tekst lettere at læse. */
+@media (min-width: 40.0625rem) {
+  .text-justify p:not(.lead) { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+}
