@@ -153,10 +153,11 @@ section[id], li[id] { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
 
 /* ---------- Undersidernes hero (tekst + foto) ---------- */
 .page-hero { padding-block: var(--hero-top) var(--section); }
-.page-hero__inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 2rem; align-items: start; }
+.page-hero__inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 2rem; align-items: stretch; }
+.page-hero__text { align-self: start; }
 .page-hero__text { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
 .page-hero__text .lead { color: var(--muted); }
-.page-hero__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.page-hero__img, .media-text > img { width: 100%; height: 100%; min-height: 18rem; aspect-ratio: auto; contain: size; object-fit: cover; }
 @media (max-width: 56rem) {
   .page-hero__inner { grid-template-columns: minmax(0, 1fr); }
 }
@@ -168,9 +169,11 @@ section[id], li[id] { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
 .split-head > * { max-width: 46rem; }
 .body-aside { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 2.5rem; align-items: start; }
 .body-aside > :first-child { grid-column: span 2; }
-.media-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 2rem; align-items: center; }
-.media-text img { order: 2; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-@media (max-width: 56rem) { .intro, .split-head, .body-aside, .media-text, .band__inner { grid-template-columns: minmax(0, 1fr); } .body-aside > * { grid-column: auto; } }
+.media-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 2rem; align-items: stretch; }
+.media-text > :not(img) { align-self: start; }
+.media-text > img { order: 2; }
+@media (max-width: 56rem) { .intro, .split-head, .body-aside, .media-text, .band__inner { grid-template-columns: minmax(0, 1fr); } .body-aside > * { grid-column: auto; }
+  .page-hero__img, .media-text > img { contain: none; height: auto; min-height: 0; aspect-ratio: 4 / 3; } }
 
 /* ---------- Kort til de tre målgrupper ---------- */
 .cards { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem var(--gap); }
